@@ -2,7 +2,7 @@
 
 <img src="./.github/assets/logo.png" alt="Mercurygram logo" title="Mercurygram logo" width="80"/>
 
-# Mercurygram
+# Telebram
 
 [Telegram](https://telegram.org) is a messaging app with a focus on speed and security. It’s superfast, simple and free.
 
