@@ -171,14 +171,28 @@ runs:
       shell: bash
       env:
         KEYSTORE_B64: ${{ inputs.release-keystore-b64 }}
-      run: echo "$KEYSTORE_B64" | base64 -d > TMessagesProj/config/release.keystore
+        BUILD_TYPE: ${{ inputs.build-type }}
+      run: |
+        if [ -n "$KEYSTORE_B64" ]; then
+          echo "$KEYSTORE_B64" | base64 -d > TMessagesProj/config/release.keystore
+        elif [ "$BUILD_TYPE" = "debug" ]; then
+          # No release keystore secret: sign debug builds with a throwaway
+          # key generated on the runner (new key every run, so a new debug
+          # build cannot install over an old one — uninstall first).
+          keytool -genkeypair -keystore TMessagesProj/config/release.keystore \
+            -alias telebram-debug -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass telebram-debug -keypass telebram-debug \
+            -dname "CN=Telebram Debug, O=Telebram, C=BD"
+        else
+          echo "$KEYSTORE_B64" | base64 -d > TMessagesProj/config/release.keystore
+        fi
 
     - name: Build APK
       shell: bash
       env:
-        KS_PASS: ${{ inputs.release-keystore-password }}
-        KS_KEY_ALIAS: ${{ inputs.release-key-alias }}
-        KS_KEY_PASS: ${{ inputs.release-key-password }}
+        KS_PASS: ${{ inputs.release-keystore-password || 'telebram-debug' }}
+        KS_KEY_ALIAS: ${{ inputs.release-key-alias || 'telebram-debug' }}
+        KS_KEY_PASS: ${{ inputs.release-key-password || 'telebram-debug' }}
         BETA_VC: ${{ inputs.beta-version-code }}
         BETA_VN: ${{ inputs.beta-version-name }}
         BUILD_TAG: ${{ inputs.build-tag }}
