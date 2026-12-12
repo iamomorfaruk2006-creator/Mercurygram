@@ -114,52 +114,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # Release builds — reproducible, shares versionCode with the
-          # latest stable. Filename has no infix.
-          - flavor: afatFdArm32
-            task: assembleAfatFdArm32Release
-            abi: armeabi-v7a
-            build-type: release
-            name-infix: ''
-          - flavor: afatFdArm64
-            task: assembleAfatFdArm64Release
-            abi: arm64-v8a
-            build-type: release
-            name-infix: ''
-          - flavor: afatFdX86
-            task: assembleAfatFdX86Release
-            abi: x86
-            build-type: release
-            name-infix: ''
-          - flavor: afatFdX86_64
-            task: assembleAfatFdX86_64Release
-            abi: x86_64
-            build-type: release
-            name-infix: ''
-          # Debug builds — `.beta` applicationIdSuffix, side-by-side install
-          # with stable. Filename gets a "-debug" infix to distinguish from
-          # the Release APK.
-          - flavor: afatFdArm32
-            task: assembleAfatFdArm32Debug
-            abi: armeabi-v7a
-            build-type: debug
-            name-infix: '-debug'
+          # Telebram: only the arm64 debug build is needed (owner's phone).
+          # Other ABIs and Release legs removed to keep builds small and fast.
           - flavor: afatFdArm64
             task: assembleAfatFdArm64Debug
             abi: arm64-v8a
             build-type: debug
             name-infix: '-debug'
-          - flavor: afatFdX86
-            task: assembleAfatFdX86Debug
-            abi: x86
-            build-type: debug
-            name-infix: '-debug'
-          - flavor: afatFdX86_64
-            task: assembleAfatFdX86_64Debug
-            abi: x86_64
-            build-type: debug
-            name-infix: '-debug'
-
     steps:
       - name: Checkout
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
