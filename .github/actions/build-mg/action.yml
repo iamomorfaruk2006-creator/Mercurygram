@@ -179,6 +179,8 @@ runs:
           # No release keystore secret: sign debug builds with a throwaway
           # key generated on the runner (new key every run, so a new debug
           # build cannot install over an old one — uninstall first).
+          mkdir -p TMessagesProj/config
+          rm -f TMessagesProj/config/release.keystore
           keytool -genkeypair -keystore TMessagesProj/config/release.keystore \
             -alias telebram-debug -keyalg RSA -keysize 2048 -validity 10000 \
             -storepass telebram-debug -keypass telebram-debug \
